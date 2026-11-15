@@ -4,7 +4,7 @@ const daftarFilter = [
   { id: "pengeluaran", label: "Pengeluaran" },
 ];
 
-function RiwayatTransaksi({ filterAktif, onFilter, jumlahTampil, onReset, onPindah, children }) {
+function RiwayatTransaksi({ filterAktif, onFilter, jumlahTampil, onMuatUlang, onPindah, children }) {
   return (
     <>
       <div className="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-4">
@@ -37,9 +37,9 @@ function RiwayatTransaksi({ filterAktif, onFilter, jumlahTampil, onReset, onPind
               <button
                 type="button"
                 className="btn btn-sm btn-light border text-nowrap"
-                onClick={onReset}
+                onClick={onMuatUlang}
               >
-                Kembalikan Data Awal
+                Muat Ulang Data
               </button>
             </div>
           </div>

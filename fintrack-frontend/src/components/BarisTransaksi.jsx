@@ -1,6 +1,16 @@
 import { formatRupiah, formatTanggal } from "../utils/format";
 
-function BarisTransaksi({ nomor, tanggal, keterangan, jenis, kategori, nominal, onDetail, onHapus }) {
+function BarisTransaksi({
+  nomor,
+  tanggal,
+  keterangan,
+  jenis,
+  kategori,
+  nominal,
+  onDetail,
+  onUbah,
+  onHapus,
+}) {
   const isPemasukan = jenis === "pemasukan";
 
   return (
@@ -18,10 +28,25 @@ function BarisTransaksi({ nomor, tanggal, keterangan, jenis, kategori, nominal, 
       <td>{kategori}</td>
       <td className="text-end fw-semibold">{formatRupiah(nominal)}</td>
       <td className="text-center">
-        <button type="button" className="btn btn-sm btn-light border me-1" onClick={onDetail}>
+        <button
+          type="button"
+          className="btn btn-sm btn-light border me-1"
+          onClick={onDetail}
+        >
           Detail
         </button>
-        <button type="button" className="btn btn-sm btn-outline-danger" onClick={onHapus}>
+        <button
+          type="button"
+          className="btn btn-sm btn-outline-warning me-1"
+          onClick={onUbah}
+        >
+          Ubah
+        </button>
+        <button
+          type="button"
+          className="btn btn-sm btn-outline-danger"
+          onClick={onHapus}
+        >
           Hapus
         </button>
       </td>

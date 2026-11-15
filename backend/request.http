@@ -1,0 +1,70 @@
+@baseUrl = http://localhost:3000
+
+### GET semua transaksi
+GET {{baseUrl}}/transaksi
+
+### GET satu transaksi
+GET {{baseUrl}}/transaksi/1
+
+### GET transaksi yang tidak ada (404 NotFoundException)
+GET {{baseUrl}}/transaksi/99
+
+### POST transaksi baru (201)
+POST {{baseUrl}}/transaksi
+Content-Type: application/json
+
+{
+  "tanggal": "2026-11-10",
+  "keterangan": "Makan siang",
+  "jenis": "pengeluaran",
+  "kategori": "Makanan",
+  "nominal": 25000,
+  "catatan": "Nasi padang dekat kampus"
+}
+
+### POST transaksi yang sama lagi (409 ConflictException)
+POST {{baseUrl}}/transaksi
+Content-Type: application/json
+
+{
+  "tanggal": "2026-11-10",
+  "keterangan": "Makan siang",
+  "jenis": "pengeluaran",
+  "kategori": "Makanan",
+  "nominal": 25000
+}
+
+### POST data tidak valid (400 ValidationPipe)
+POST {{baseUrl}}/transaksi
+Content-Type: application/json
+
+{
+  "tanggal": "10-11-2026",
+  "keterangan": "Es",
+  "jenis": "belanja",
+  "kategori": "",
+  "nominal": -5000
+}
+
+### PATCH ubah transaksi (200)
+PATCH {{baseUrl}}/transaksi/4
+Content-Type: application/json
+
+{
+  "nominal": 30000,
+  "catatan": "Ditambah es teh"
+}
+
+### PATCH transaksi yang tidak ada (404)
+PATCH {{baseUrl}}/transaksi/99
+Content-Type: application/json
+
+{
+  "nominal": 30000
+}
+
+### DELETE transaksi (204)
+DELETE {{baseUrl}}/transaksi/4
+
+### DELETE transaksi yang sudah dihapus (404)
+DELETE {{baseUrl}}/transaksi/4

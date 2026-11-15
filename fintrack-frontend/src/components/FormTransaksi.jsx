@@ -10,15 +10,23 @@ const daftarKategori = [
   "Hiburan",
 ];
 
-function FormTransaksi({ onTambah, onPindah }) {
-  const [tanggal, setTanggal] = useState("");
-  const [nominal, setNominal] = useState("");
-  const [keterangan, setKeterangan] = useState("");
-  const [jenis, setJenis] = useState("");
-  const [kategori, setKategori] = useState("");
-  const [foto, setFoto] = useState(null);
-  const [catatan, setCatatan] = useState("");
+function FormTransaksi({ transaksiAwal, onSimpan, onPindah }) {
+  const modeUbah = transaksiAwal !== undefined;
+
+  const [tanggal, setTanggal] = useState(modeUbah ? transaksiAwal.tanggal : "");
+  const [nominal, setNominal] = useState(
+    modeUbah ? String(transaksiAwal.nominal) : "",
+  );
+  const [keterangan, setKeterangan] = useState(
+    modeUbah ? transaksiAwal.keterangan : "",
+  );
+  const [jenis, setJenis] = useState(modeUbah ? transaksiAwal.jenis : "");
+  const [kategori, setKategori] = useState(
+    modeUbah ? transaksiAwal.kategori : "",
+  );
+  const [catatan, setCatatan] = useState(modeUbah ? transaksiAwal.catatan : "");
   const [kolomKosong, setKolomKosong] = useState([]);
+  const [pesanError, setPesanError] = useState(null);
   const [transaksiTersimpan, setTransaksiTersimpan] = useState(null);
 
   const kosongkanForm = () => {
@@ -27,12 +35,11 @@ function FormTransaksi({ onTambah, onPindah }) {
     setKeterangan("");
     setJenis("");
     setKategori("");
-    setFoto(null);
     setCatatan("");
     setKolomKosong([]);
   };
 
-  const simpan = (e) => {
+  const simpan = async (e) => {
     e.preventDefault();
 
     const kosong = [];
@@ -43,47 +50,69 @@ function FormTransaksi({ onTambah, onPindah }) {
     if (kategori === "") kosong.push("Kategori");
 
     setKolomKosong(kosong);
+    setPesanError(null);
     setTransaksiTersimpan(null);
     if (kosong.length > 0) return;
 
-    const transaksiBaru = {
-      id: Date.now(),
+    const data = {
       tanggal,
       keterangan: keterangan.trim(),
       jenis,
       kategori,
       nominal: Number(nominal),
-      foto: foto ? URL.createObjectURL(foto) : null,
       catatan: catatan.trim(),
     };
 
-    onTambah(transaksiBaru);
-    e.target.reset();
-    setTransaksiTersimpan(transaksiBaru);
+    try {
+      const hasil = await onSimpan(data);
+      setTransaksiTersimpan(hasil);
+      if (!modeUbah) kosongkanForm();
+    } catch (err) {
+      setPesanError(err.message);
+    }
   };
 
   const reset = () => {
     kosongkanForm();
+    setPesanError(null);
     setTransaksiTersimpan(null);
   };
 
   return (
     <div className="row justify-content-center">
       <div className="col-12 col-lg-8">
-        <h1 className="h3 fw-bold mb-1">Tambah Transaksi</h1>
-        <p className="text-muted mb-4">Catat pemasukan atau pengeluaran baru</p>
+        <h1 className="h3 fw-bold mb-1">
+          {modeUbah ? "Ubah Transaksi" : "Tambah Transaksi"}
+        </h1>
+        <p className="text-muted mb-4">
+          {modeUbah
+            ? "Perbarui data transaksi yang sudah dicatat"
+            : "Catat pemasukan atau pengeluaran baru"}
+        </p>
 
         <div className="card shadow-sm">
           <div className="card-body p-4">
             {kolomKosong.length > 0 && (
               <div className="alert alert-danger">
-                <strong>Data belum lengkap.</strong> Mohon isi: {kolomKosong.join(", ")}
+                <strong>Data belum lengkap.</strong> Mohon isi:{" "}
+                {kolomKosong.join(", ")}
+              </div>
+            )}
+
+            {pesanError && (
+              <div className="alert alert-danger">
+                <strong>Gagal menyimpan.</strong> {pesanError}
               </div>
             )}
 
             {transaksiTersimpan && (
               <div className="alert alert-success">
-                <strong>Transaksi berhasil disimpan:</strong> {transaksiTersimpan.keterangan} (
+                <strong>
+                  {modeUbah
+                    ? "Perubahan berhasil disimpan:"
+                    : "Transaksi berhasil disimpan:"}
+                </strong>{" "}
+                {transaksiTersimpan.keterangan} (
                 {formatRupiah(transaksiTersimpan.nominal)}).{" "}
                 <button
                   type="button"
@@ -98,7 +127,9 @@ function FormTransaksi({ onTambah, onPindah }) {
             <form onSubmit={simpan} onReset={reset} noValidate>
               <div className="row g-3">
                 <div className="col-12 col-md-6">
-                  <label htmlFor="tanggal" className="form-label fw-semibold">Tanggal</label>
+                  <label htmlFor="tanggal" className="form-label fw-semibold">
+                    Tanggal
+                  </label>
                   <input
                     type="date"
                     id="tanggal"
@@ -108,7 +139,9 @@ function FormTransaksi({ onTambah, onPindah }) {
                   />
                 </div>
                 <div className="col-12 col-md-6">
-                  <label htmlFor="nominal" className="form-label fw-semibold">Nominal</label>
+                  <label htmlFor="nominal" className="form-label fw-semibold">
+                    Nominal
+                  </label>
                   <div className="input-group">
                     <span className="input-group-text">Rp</span>
                     <input
@@ -121,11 +154,18 @@ function FormTransaksi({ onTambah, onPindah }) {
                       onChange={(e) => setNominal(e.target.value)}
                     />
                   </div>
-                  <div className="form-text">Tulis tanpa titik, contoh: 10000</div>
+                  <div className="form-text">
+                    Tulis tanpa titik, contoh: 10000
+                  </div>
                 </div>
 
                 <div className="col-12">
-                  <label htmlFor="keterangan" className="form-label fw-semibold">Keterangan</label>
+                  <label
+                    htmlFor="keterangan"
+                    className="form-label fw-semibold"
+                  >
+                    Keterangan
+                  </label>
                   <input
                     type="text"
                     id="keterangan"
@@ -137,7 +177,9 @@ function FormTransaksi({ onTambah, onPindah }) {
                 </div>
 
                 <div className="col-12 col-md-6">
-                  <label className="form-label fw-semibold d-block">Jenis Transaksi</label>
+                  <label className="form-label fw-semibold d-block">
+                    Jenis Transaksi
+                  </label>
                   <div className="form-check form-check-inline">
                     <input
                       className="form-check-input"
@@ -147,7 +189,9 @@ function FormTransaksi({ onTambah, onPindah }) {
                       checked={jenis === "pemasukan"}
                       onChange={(e) => setJenis(e.target.value)}
                     />
-                    <label className="form-check-label" htmlFor="pemasukan">Pemasukan</label>
+                    <label className="form-check-label" htmlFor="pemasukan">
+                      Pemasukan
+                    </label>
                   </div>
                   <div className="form-check form-check-inline">
                     <input
@@ -158,12 +202,16 @@ function FormTransaksi({ onTambah, onPindah }) {
                       checked={jenis === "pengeluaran"}
                       onChange={(e) => setJenis(e.target.value)}
                     />
-                    <label className="form-check-label" htmlFor="pengeluaran">Pengeluaran</label>
+                    <label className="form-check-label" htmlFor="pengeluaran">
+                      Pengeluaran
+                    </label>
                   </div>
                 </div>
 
                 <div className="col-12 col-md-6">
-                  <label htmlFor="kategori" className="form-label fw-semibold">Kategori</label>
+                  <label htmlFor="kategori" className="form-label fw-semibold">
+                    Kategori
+                  </label>
                   <select
                     id="kategori"
                     className="form-select"
@@ -180,20 +228,9 @@ function FormTransaksi({ onTambah, onPindah }) {
                 </div>
 
                 <div className="col-12">
-                  <label htmlFor="struk" className="form-label fw-semibold">
-                    Foto Struk (opsional)
+                  <label htmlFor="catatan" className="form-label fw-semibold">
+                    Catatan
                   </label>
-                  <input
-                    type="file"
-                    id="struk"
-                    className="form-control"
-                    accept="image/*"
-                    onChange={(e) => setFoto(e.target.files[0] || null)}
-                  />
-                </div>
-
-                <div className="col-12">
-                  <label htmlFor="catatan" className="form-label fw-semibold">Catatan</label>
                   <textarea
                     id="catatan"
                     className="form-control"
@@ -206,11 +243,13 @@ function FormTransaksi({ onTambah, onPindah }) {
               </div>
 
               <div className="d-flex flex-column flex-sm-row justify-content-end gap-2 mt-4">
-                <button type="reset" className="btn btn-light border">
-                  Reset
-                </button>
+                {!modeUbah && (
+                  <button type="reset" className="btn btn-light border">
+                    Reset
+                  </button>
+                )}
                 <button type="submit" className="btn btn-fintrack">
-                  Tambah Transaksi
+                  {modeUbah ? "Simpan Perubahan" : "Tambah Transaksi"}
                 </button>
               </div>
             </form>
@@ -218,7 +257,11 @@ function FormTransaksi({ onTambah, onPindah }) {
         </div>
 
         <p className="mt-3 mb-0">
-          <button type="button" className="btn btn-link p-0" onClick={() => onPindah("riwayat")}>
+          <button
+            type="button"
+            className="btn btn-link p-0"
+            onClick={() => onPindah("riwayat")}
+          >
             &larr; Kembali ke Riwayat Transaksi
           </button>
         </p>
