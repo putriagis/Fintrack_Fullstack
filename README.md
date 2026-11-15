@@ -68,6 +68,41 @@ delete berdasarkan id yang sudah di hapus
 
 <img width="727" height="650" alt="image" src="https://github.com/user-attachments/assets/d84e2650-c936-42f6-b3de-28ee0603d1a5" />
 
+alur testing frontend
+- 	Dashboard menampilkan data transaksi dari backend
+<img width="875" height="736" alt="image" src="https://github.com/user-attachments/assets/f9a36e51-20d5-487b-9367-e3a740e21d8d" />
+
+- Halaman Riwayat Transaksi sebelum pengujian
+<img width="875" height="616" alt="image" src="https://github.com/user-attachments/assets/0289b57f-27ae-4e51-8aec-78ebbeac9b80" />
+
+- Form Tambah Transaksi telah diisi
+<img width="875" height="616" alt="image" src="https://github.com/user-attachments/assets/064167b2-f836-4d29-9620-fb5818cf7758" />
+
+- Transaksi berhasil ditambahkan
+<img width="875" height="630" alt="image" src="https://github.com/user-attachments/assets/ca04d26d-0b8b-49a9-84a2-0c21957b2ab6" />
+
+- Riwayat Transaksi setelah data baru ditambahkan
+<img width="875" height="616" alt="image" src="https://github.com/user-attachments/assets/b3fffe2f-ef3b-40ed-a534-b963e02eeec4" />
+
+- Form Ubah Transaksi terisi otomatis dengan data lama
+<img width="875" height="616" alt="image" src="https://github.com/user-attachments/assets/e57b9273-92dd-4b4c-b25b-2ec06966a8f3" />
+
+- Perubahan data berhasil disimpan
+<img width="875" height="630" alt="image" src="https://github.com/user-attachments/assets/a4989ea6-eca0-4de2-a7f1-469c35aed8e1" />
+
+- Riwayat Transaksi setelah data diubah
+<img width="875" height="616" alt="image" src="https://github.com/user-attachments/assets/fcfc3cdb-9c3a-4f36-b560-a52ee58edfdb" />
+
+-	Data berhasil dihapus dari Riwayat Transaksi
+<img width="875" height="616" alt="image" src="https://github.com/user-attachments/assets/28760325-1c54-47b7-84df-07352b42f509" />
+
+- Setelah Muat Ulang Data, data tetap konsisten dengan server
+<img width="875" height="616" alt="image" src="https://github.com/user-attachments/assets/012c0225-d552-462d-a6db-fd8404ee73dd" />
+
+
+
+
+
 
 
 
