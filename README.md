@@ -5,7 +5,6 @@ FinTrack adalah website pencatat keuangan pribadi untuk mencatat pemasukan dan p
 ## Struktur
 - fintrack-frontend: tampilan FinTrack (React)
 - backend: REST API transaksi (NestJS)
-- docs/screenshots: screenshot setiap tahapan
 
 Pembuatan folder backend
 <img width="975" height="152" alt="image" src="https://github.com/user-attachments/assets/c8756e75-d4bd-45d0-82d8-cfcc6d994244" />
@@ -98,6 +97,121 @@ alur testing frontend
 
 - Setelah Muat Ulang Data, data tetap konsisten dengan server
 <img width="875" height="616" alt="image" src="https://github.com/user-attachments/assets/012c0225-d552-462d-a6db-fd8404ee73dd" />
+
+dokumentasi Tugas 10
+Point 1
+<img width="802" height="428" alt="image" src="https://github.com/user-attachments/assets/7de6875a-3e7e-4dd1-a0ca-99093535d91e" />
+
+point 2
+<img width="975" height="358" alt="image" src="https://github.com/user-attachments/assets/1af5aa2f-25b1-4247-9503-fd0e4a451355" />
+<img width="822" height="302" alt="image" src="https://github.com/user-attachments/assets/59bd56e8-5db7-48b0-b0c3-d741f3f1f50d" />
+<img width="805" height="363" alt="image" src="https://github.com/user-attachments/assets/41e9ea4f-da23-445e-99c2-d7f709026de4" />
+<img width="690" height="612" alt="image" src="https://github.com/user-attachments/assets/57b8c2f2-57e4-41c7-abf1-6faf5f80cd19" />
+
+poin 3
+<img width="975" height="513" alt="image" src="https://github.com/user-attachments/assets/f9e30ddc-3270-4d4f-87dd-6c5f8865bbf9" />
+<img width="975" height="214" alt="image" src="https://github.com/user-attachments/assets/8441d2b6-4286-42da-9629-9f63a3ecd300" />
+<img width="975" height="436" alt="image" src="https://github.com/user-attachments/assets/b3ae71be-92b9-4103-982a-70218a16d083" />
+<img width="934" height="563" alt="image" src="https://github.com/user-attachments/assets/b400fafe-0c0a-4d31-8e0f-8a8e7354ea0a" />
+
+poin 4
+struktur file setelah menambahkan src/prisma
+<img width="262" height="599" alt="image" src="https://github.com/user-attachments/assets/c9979f37-e534-4165-ad9d-c503ea0408b1" />
+
+point 5
+Testing CRUD
+- POST
+  <img width="975" height="445" alt="image" src="https://github.com/user-attachments/assets/b28932df-3e8a-4afb-bd2d-083d8eb631f5" />
+<img width="975" height="451" alt="image" src="https://github.com/user-attachments/assets/e8972b55-798f-4a12-8675-b273e29608db" />
+<img width="975" height="434" alt="image" src="https://github.com/user-attachments/assets/df4da44b-7c7b-4c34-bc24-ca0a1f6ba9c3" />
+<img width="975" height="448" alt="image" src="https://github.com/user-attachments/assets/6d50677c-d2ec-482e-95c1-b53e43b19454" />
+
+Tampilan di pgAdmin
+<img width="871" height="460" alt="image" src="https://github.com/user-attachments/assets/fe1fb8ae-b3a1-4879-8f57-8e27dfaa098a" />
+
+- GET
+  <img width="781" height="346" alt="image" src="https://github.com/user-attachments/assets/aade950e-a024-43a8-ac3c-128f970ec134" />
+  <img width="656" height="389" alt="image" src="https://github.com/user-attachments/assets/cf277588-cb04-460a-80ab-7e3a1b56ec74" />
+
+  - GET BERDASARKAN ID
+  <img width="919" height="301" alt="image" src="https://github.com/user-attachments/assets/d7748fb4-1b3d-4490-841d-5f48e2abb0e2" />
+
+  - PATCH
+    <img width="945" height="409" alt="image" src="https://github.com/user-attachments/assets/17c7e101-4680-4e32-9db6-54f8643c2b13" />
+
+  Tampilan database setelah melakukan patch
+  <img width="805" height="430" alt="image" src="https://github.com/user-attachments/assets/4a309ced-0e2f-4f1a-a248-d4724ae07ca7" />
+
+  - DELETE BERDASARKAN ID
+    <img width="943" height="299" alt="image" src="https://github.com/user-attachments/assets/78a44f09-58be-40d0-a37a-9492cb35cbc3" />
+
+ Tampilan database setelah melakukan delete
+<img width="880" height="469" alt="image" src="https://github.com/user-attachments/assets/398828f1-b416-4479-9487-ffce496eac76" />
+
+Setelah server di restart
+Tampilan GET:
+Note: Data yang tampil hanya 3 harena sebelum server di restart sudah dilakukan delete berdasarkan id sehingga jumlah datanya berkurang.
+<img width="975" height="483" alt="image" src="https://github.com/user-attachments/assets/f974caf1-f613-4596-9be1-8d6cf5e7cfaf" />
+<img width="975" height="223" alt="image" src="https://github.com/user-attachments/assets/1d7b6ce1-1dbe-4a37-a8cf-d4e5094d1e00" />
+
+TESTING ERROR
+- GET
+  <img width="859" height="313" alt="image" src="https://github.com/user-attachments/assets/79df2970-9b74-4875-8a5e-7c1cabb13b99" />
+  - POST
+    <img width="951" height="352" alt="image" src="https://github.com/user-attachments/assets/b8e8ad8d-0d0c-4b34-935b-9a80591eadcd" />
+  - PATCH
+    <img width="975" height="407" alt="image" src="https://github.com/user-attachments/assets/00dcba56-1082-479c-825a-f2bc35335aad" />
+  - DELETE
+    <img width="975" height="370" alt="image" src="https://github.com/user-attachments/assets/cded7d85-4b51-4746-82d9-df22bde31b14" />
+
+ point 6
+ codingan lengkapnya terdapat di code github,berikut potongan codingannya yang berkaitan dengan endpoint statistik:
+ <img width="975" height="259" alt="image" src="https://github.com/user-attachments/assets/9dd6672d-1b4a-40ad-87e3-10f467e3bdc9" />
+ <img width="720" height="208" alt="image" src="https://github.com/user-attachments/assets/a157e4bf-0192-4fc2-9409-9fdae63ae519" />
+
+testing di postman:
+<img width="975" height="295" alt="image" src="https://github.com/user-attachments/assets/ce8115a9-7681-40ff-a972-3f805f017745" />
+
+tampilan desktop
+<img width="975" height="847" alt="image" src="https://github.com/user-attachments/assets/285496e2-4312-4544-9463-3fa1e403b2ab" />
+
+tampilan mobile
+<img width="631" height="956" alt="image" src="https://github.com/user-attachments/assets/613f1d52-a1bd-4da8-9087-cb4b9294049c" />
+
+
+
+
+
+
+ 
+
+
+
+    
+
+
+
+
+
+
+
+    
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
