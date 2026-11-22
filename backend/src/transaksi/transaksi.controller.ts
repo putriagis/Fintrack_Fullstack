@@ -27,6 +27,11 @@ export class TransaksiController {
     return this.transaksiService.findAll();
   }
 
+  @Get('statistik')
+  statistik() {
+    return this.transaksiService.statistik();
+  }
+
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.transaksiService.findOne(+id);
