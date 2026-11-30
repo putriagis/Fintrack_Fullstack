@@ -8,11 +8,14 @@ import {
   Param,
   Patch,
   Post,
+  UseGuards,
 } from '@nestjs/common';
 import { TransaksiService } from './transaksi.service.js';
 import { CreateTransaksiDto } from './dto/create-transaksi.dto.js';
 import { UpdateTransaksiDto } from './dto/update-transaksi.dto.js';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
 
+@UseGuards(JwtAuthGuard)
 @Controller('transaksi')
 export class TransaksiController {
   constructor(private readonly transaksiService: TransaksiService) {}
