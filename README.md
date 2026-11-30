@@ -178,7 +178,7 @@ tampilan desktop
 tampilan mobile
 <img width="631" height="956" alt="image" src="https://github.com/user-attachments/assets/613f1d52-a1bd-4da8-9087-cb4b9294049c" />
 
-
+Note: pada tugas 11 dokumentasi screenshot serta penjelasannya ada pada file PDFnya
 
 
 
