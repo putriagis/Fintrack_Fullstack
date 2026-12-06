@@ -180,6 +180,8 @@ tampilan mobile
 
 Note: pada tugas 11 dokumentasi screenshot serta penjelasannya ada pada file PDFnya
 
+Note: pada tugas 12 penjelasan dan dokumentasi mengenai testing dan optimasi ada pada file PDF yang saya submit.
+
 
 
 
