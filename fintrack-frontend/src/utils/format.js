@@ -3,6 +3,7 @@ export function formatRupiah(angka) {
 }
 
 export function formatTanggal(tanggal) {
+  if (!tanggal) return "";
   const [tahun, bulan, hari] = tanggal.split("-");
   return `${hari}-${bulan}-${tahun}`;
 }

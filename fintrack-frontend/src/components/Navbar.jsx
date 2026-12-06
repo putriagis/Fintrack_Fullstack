@@ -4,7 +4,7 @@ const daftarMenu = [
   { id: "tambah", label: "Tambah Transaksi" },
 ];
 
-function Navbar({ halamanAktif, onPindah }) {
+function Navbar({ halamanAktif, onPindah, onKeluar }) {
   return (
     <nav className="navbar navbar-expand-md navbar-dark bg-fintrack sticky-top">
       <div className="container-fluid px-4">
@@ -43,6 +43,13 @@ function Navbar({ halamanAktif, onPindah }) {
               </li>
             ))}
           </ul>
+          <button
+            type="button"
+            className="btn btn-outline-light btn-sm ms-md-3 mt-2 mt-md-0"
+            onClick={onKeluar}
+          >
+            Keluar
+          </button>
         </div>
       </div>
     </nav>

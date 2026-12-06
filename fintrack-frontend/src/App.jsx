@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Navbar from "./components/Navbar";
 import Dashboard from "./components/Dashboard";
 import RiwayatTransaksi from "./components/RiwayatTransaksi";
 import BarisTransaksi from "./components/BarisTransaksi";
 import DetailTransaksi from "./components/DetailTransaksi";
 import FormTransaksi from "./components/FormTransaksi";
+import FormAuth from "./components/FormAuth";
 import Footer from "./components/Footer";
 
 const URL_API = "http://localhost:3000/transaksi";
@@ -23,14 +24,44 @@ function App() {
   const [filterAktif, setFilterAktif] = useState("semua");
   const [idDetail, setIdDetail] = useState(null);
   const [idUbah, setIdUbah] = useState(null);
+  const [token, setToken] = useState(sessionStorage.getItem("token"));
+
+  const simpanToken = (tokenBaru) => {
+    sessionStorage.setItem("token", tokenBaru);
+    setToken(tokenBaru);
+  };
+
+  const keluar = () => {
+    sessionStorage.removeItem("token");
+    setToken(null);
+    setDaftarTransaksi([]);
+    setHalamanAktif("dashboard");
+  };
+
+  const fetchApi = async (url, opsi = {}) => {
+    const response = await fetch(url, {
+      ...opsi,
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    if (response.status === 401) {
+      keluar();
+      throw new Error("Sesi berakhir, silakan masuk kembali.");
+    }
+    return response;
+  };
 
   useEffect(() => {
+    if (!token) return;
+
     async function ambilTransaksi() {
       try {
         setLoading(true);
         setError(null);
 
-        const response = await fetch(URL_API);
+        const response = await fetchApi(URL_API);
         if (!response.ok) {
           throw new Error("HTTP error, status " + response.status);
         }
@@ -38,19 +69,20 @@ function App() {
 
         setDaftarTransaksi(data);
       } catch (err) {
-        setError("Gagal memuat data transaksi dari server (" + err.message + ").");
+        setError(
+          "Gagal memuat data transaksi dari server (" + err.message + ").",
+        );
       } finally {
         setLoading(false);
       }
     }
 
     ambilTransaksi();
-  }, [percobaan]);
+  }, [percobaan, token]);
 
   const tambahTransaksi = async (dataBaru) => {
-    const response = await fetch(URL_API, {
+    const response = await fetchApi(URL_API, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(dataBaru),
     });
     if (!response.ok) {
@@ -63,9 +95,8 @@ function App() {
   };
 
   const ubahTransaksi = async (id, dataUbah) => {
-    const response = await fetch(`${URL_API}/${id}`, {
+    const response = await fetchApi(`${URL_API}/${id}`, {
       method: "PATCH",
-      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(dataUbah),
     });
     if (!response.ok) {
@@ -73,12 +104,14 @@ function App() {
     }
     const transaksiBaru = await response.json();
 
-    setDaftarTransaksi(daftarTransaksi.map((t) => (t.id === id ? transaksiBaru : t)));
+    setDaftarTransaksi(
+      daftarTransaksi.map((t) => (t.id === id ? transaksiBaru : t)),
+    );
     return transaksiBaru;
   };
 
   const hapusTransaksi = async (id) => {
-    const response = await fetch(`${URL_API}/${id}`, { method: "DELETE" });
+    const response = await fetchApi(`${URL_API}/${id}`, { method: "DELETE" });
     if (!response.ok) {
       alert(await bacaPesanError(response));
       return;
@@ -97,31 +130,46 @@ function App() {
     setHalamanAktif("ubah");
   };
 
-  const transaksiTerurut = [...daftarTransaksi].sort((a, b) =>
-    b.tanggal.localeCompare(a.tanggal),
+  const transaksiTerurut = useMemo(
+    () =>
+      [...daftarTransaksi].sort((a, b) => b.tanggal.localeCompare(a.tanggal)),
+    [daftarTransaksi],
   );
 
-  const transaksiTampil =
-    filterAktif === "semua"
-      ? transaksiTerurut
-      : transaksiTerurut.filter((t) => t.jenis === filterAktif);
+  const transaksiTampil = useMemo(
+    () =>
+      filterAktif === "semua"
+        ? transaksiTerurut
+        : transaksiTerurut.filter((t) => t.jenis === filterAktif),
+    [transaksiTerurut, filterAktif],
+  );
 
   const transaksiDetail = daftarTransaksi.find((t) => t.id === idDetail);
   const transaksiUbah = daftarTransaksi.find((t) => t.id === idUbah);
+
+  if (!token) {
+    return <FormAuth onBerhasilLogin={simpanToken} />;
+  }
 
   return (
     <div className="d-flex flex-column min-vh-100">
       <Navbar
         halamanAktif={
-          halamanAktif === "detail" || halamanAktif === "ubah" ? "riwayat" : halamanAktif
+          halamanAktif === "detail" || halamanAktif === "ubah"
+            ? "riwayat"
+            : halamanAktif
         }
         onPindah={setHalamanAktif}
+        onKeluar={keluar}
       />
 
       <main className="container-fluid px-4 my-4 flex-grow-1">
         {loading && (
           <div className="d-flex align-items-center gap-2 text-muted py-5 justify-content-center">
-            <div className="spinner-border spinner-border-sm text-warning" role="status"></div>
+            <div
+              className="spinner-border spinner-border-sm text-warning"
+              role="status"
+            ></div>
             <span>Memuat data transaksi...</span>
           </div>
         )}
@@ -189,14 +237,19 @@ function App() {
             )}
 
             {halamanAktif === "tambah" && (
-              <FormTransaksi onSimpan={tambahTransaksi} onPindah={setHalamanAktif} />
+              <FormTransaksi
+                onSimpan={tambahTransaksi}
+                onPindah={setHalamanAktif}
+              />
             )}
 
             {halamanAktif === "ubah" && transaksiUbah && (
               <FormTransaksi
                 key={transaksiUbah.id}
                 transaksiAwal={transaksiUbah}
-                onSimpan={(dataUbah) => ubahTransaksi(transaksiUbah.id, dataUbah)}
+                onSimpan={(dataUbah) =>
+                  ubahTransaksi(transaksiUbah.id, dataUbah)
+                }
                 onPindah={setHalamanAktif}
               />
             )}
