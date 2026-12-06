@@ -10,7 +10,7 @@ const daftarKategori = [
   "Hiburan",
 ];
 
-function FormTransaksi({ transaksiAwal, onSimpan, onPindah }) {
+function FormTransaksi({ transaksiAwal, onSimpan, onSarankan, onPindah }) {
   const modeUbah = transaksiAwal !== undefined;
 
   const [tanggal, setTanggal] = useState(modeUbah ? transaksiAwal.tanggal : "");
@@ -25,6 +25,11 @@ function FormTransaksi({ transaksiAwal, onSimpan, onPindah }) {
     modeUbah ? transaksiAwal.kategori : "",
   );
   const [catatan, setCatatan] = useState(modeUbah ? transaksiAwal.catatan : "");
+  const [prioritas, setPrioritas] = useState(
+    modeUbah ? transaksiAwal.prioritas : "medium",
+  );
+  const [alasanAi, setAlasanAi] = useState("");
+  const [sedangMenyaran, setSedangMenyaran] = useState(false);
   const [kolomKosong, setKolomKosong] = useState([]);
   const [pesanError, setPesanError] = useState(null);
   const [transaksiTersimpan, setTransaksiTersimpan] = useState(null);
@@ -36,7 +41,30 @@ function FormTransaksi({ transaksiAwal, onSimpan, onPindah }) {
     setJenis("");
     setKategori("");
     setCatatan("");
+    setPrioritas("medium");
+    setAlasanAi("");
     setKolomKosong([]);
+  };
+
+  const sarankan = async () => {
+    if (keterangan.trim().length < 3) {
+      setPesanError("Isi keterangan minimal 3 karakter dulu.");
+      return;
+    }
+    setSedangMenyaran(true);
+    setPesanError(null);
+    try {
+      const hasil = await onSarankan({
+        title: keterangan.trim(),
+        description: catatan.trim(),
+      });
+      setPrioritas(hasil.priority);
+      setAlasanAi(hasil.reason);
+    } catch (err) {
+      setPesanError(err.message);
+    } finally {
+      setSedangMenyaran(false);
+    }
   };
 
   const simpan = async (e) => {
@@ -61,6 +89,7 @@ function FormTransaksi({ transaksiAwal, onSimpan, onPindah }) {
       kategori,
       nominal: Number(nominal),
       catatan: catatan.trim(),
+      prioritas,
     };
 
     try {
@@ -225,6 +254,33 @@ function FormTransaksi({ transaksiAwal, onSimpan, onPindah }) {
                       </option>
                     ))}
                   </select>
+                </div>
+
+                <div className="col-12">
+                  <label htmlFor="prioritas" className="form-label fw-semibold">
+                    Prioritas
+                  </label>
+                  <div className="input-group">
+                    <select
+                      id="prioritas"
+                      className="form-select"
+                      value={prioritas}
+                      onChange={(e) => setPrioritas(e.target.value)}
+                    >
+                      <option value="low">Low</option>
+                      <option value="medium">Medium</option>
+                      <option value="high">High</option>
+                    </select>
+                    <button
+                      type="button"
+                      className="btn btn-outline-secondary"
+                      onClick={sarankan}
+                      disabled={sedangMenyaran}
+                    >
+                      {sedangMenyaran ? "Menganalisis..." : "Saran Prioritas AI"}
+                    </button>
+                  </div>
+                  {alasanAi && <div className="form-text">{alasanAi}</div>}
                 </div>
 
                 <div className="col-12">

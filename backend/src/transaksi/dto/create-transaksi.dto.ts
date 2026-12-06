@@ -33,4 +33,10 @@ export class CreateTransaksiDto {
   @IsOptional()
   @IsString()
   catatan?: string;
+
+  @IsOptional()
+  @IsIn(['low', 'medium', 'high'], {
+    message: 'Prioritas harus low, medium, atau high',
+  })
+  prioritas?: string;
 }

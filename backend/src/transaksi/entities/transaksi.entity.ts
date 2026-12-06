@@ -6,6 +6,7 @@ export class Transaksi {
   kategori: string;
   nominal: number;
   catatan: string;
+  prioritas: string;
   foto: string | null;
   dibuatPada: Date;
 }

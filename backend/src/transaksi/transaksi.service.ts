@@ -34,6 +34,7 @@ export class TransaksiService {
         kategori: createTransaksiDto.kategori,
         nominal: createTransaksiDto.nominal,
         catatan: createTransaksiDto.catatan ?? '',
+        prioritas: createTransaksiDto.prioritas ?? 'medium',
       },
     });
   }

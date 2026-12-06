@@ -120,6 +120,17 @@ function App() {
     setDaftarTransaksi(daftarTransaksi.filter((t) => t.id !== id));
   };
 
+  const sarankanPrioritas = async (data) => {
+    const response = await fetchApi("http://localhost:3000/ai/suggest-priority", {
+      method: "POST",
+      body: JSON.stringify(data),
+    });
+    if (!response.ok) {
+      throw new Error(await bacaPesanError(response));
+    }
+    return response.json();
+  };
+
   const bukaDetail = (id) => {
     setIdDetail(id);
     setHalamanAktif("detail");
@@ -239,6 +250,7 @@ function App() {
             {halamanAktif === "tambah" && (
               <FormTransaksi
                 onSimpan={tambahTransaksi}
+                onSarankan={sarankanPrioritas}
                 onPindah={setHalamanAktif}
               />
             )}
@@ -250,6 +262,7 @@ function App() {
                 onSimpan={(dataUbah) =>
                   ubahTransaksi(transaksiUbah.id, dataUbah)
                 }
+                onSarankan={sarankanPrioritas}
                 onPindah={setHalamanAktif}
               />
             )}

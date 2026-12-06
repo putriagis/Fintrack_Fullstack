@@ -15,6 +15,7 @@ model Transaksi {
   kategori   String
   nominal    Int
   catatan    String   @default("")
+  prioritas  String   @default("medium")
   foto       String?
   dibuatPada DateTime @default(now())
 
