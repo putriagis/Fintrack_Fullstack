@@ -182,6 +182,8 @@ Note: pada tugas 11 dokumentasi screenshot serta penjelasannya ada pada file PDF
 
 Note: pada tugas 12 penjelasan dan dokumentasi mengenai testing dan optimasi ada pada file PDF yang saya submit.
 
+Note: pada tugas 13 diagram, penjelasan dan dokumentasi mengenai integrasi AI ada pada file PDF yang saya submit.
+
 
 
 
