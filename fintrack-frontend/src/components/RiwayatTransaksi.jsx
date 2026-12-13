@@ -54,6 +54,7 @@ function RiwayatTransaksi({ filterAktif, onFilter, jumlahTampil, onMuatUlang, on
                   <th scope="col">Jenis</th>
                   <th scope="col">Kategori</th>
                   <th scope="col" className="text-end">Nominal</th>
+                  <th scope="col">Prioritas</th>
                   <th scope="col" className="text-center">Aksi</th>
                 </tr>
               </thead>

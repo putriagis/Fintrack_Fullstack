@@ -7,6 +7,7 @@ function BarisTransaksi({
   jenis,
   kategori,
   nominal,
+  prioritas,
   onDetail,
   onUbah,
   onHapus,
@@ -27,6 +28,13 @@ function BarisTransaksi({
       </td>
       <td>{kategori}</td>
       <td className="text-end fw-semibold">{formatRupiah(nominal)}</td>
+      <td>
+        <span
+          className={`badge ${{ low: "bg-secondary-subtle text-secondary", medium: "bg-warning-subtle text-warning-emphasis", high: "bg-danger-subtle text-danger" }[prioritas] ?? "bg-warning-subtle text-warning-emphasis"}`}
+        >
+          {{ low: "Rendah", medium: "Sedang", high: "Tinggi" }[prioritas] ?? "Sedang"}
+        </span>
+      </td>
       <td className="text-center">
         <button
           type="button"

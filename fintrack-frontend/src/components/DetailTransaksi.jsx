@@ -61,6 +61,16 @@ function DetailTransaksi({ transaksi, onKembali }) {
                     <th scope="row" className="text-muted fw-normal">Tanggal</th>
                     <td>{formatTanggal(transaksi.tanggal)}</td>
                   </tr>
+                  <tr>
+                    <th scope="row" className="text-muted fw-normal">Prioritas</th>
+                    <td>
+                      <span
+                        className={`badge ${{ low: "bg-secondary-subtle text-secondary", medium: "bg-warning-subtle text-warning-emphasis", high: "bg-danger-subtle text-danger" }[transaksi.prioritas] ?? "bg-warning-subtle text-warning-emphasis"}`}
+                      >
+                        {{ low: "Rendah", medium: "Sedang", high: "Tinggi" }[transaksi.prioritas] ?? "Sedang"}
+                      </span>
+                    </td>
+                  </tr>
                 </tbody>
               </table>
               <h2 className="h6 fw-bold">Catatan</h2>

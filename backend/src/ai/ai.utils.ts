@@ -18,16 +18,27 @@ export interface SuggestedPriority {
 }
 
 export function parseAiPriority(data: any): SuggestedPriority {
+  const fallback: SuggestedPriority = {
+    priority: 'medium',
+    reason: 'Tidak ada alasan',
+  };
+
   const content = data?.choices?.[0]?.message?.content;
   if (typeof content !== 'string') {
-    throw new Error('Respons AI kosong');
+    return fallback;
+  }
+
+  const awal = content.indexOf('{');
+  const akhir = content.lastIndexOf('}');
+  if (awal === -1 || akhir <= awal) {
+    return fallback;
   }
 
   let parsed: any;
   try {
-    parsed = JSON.parse(content);
+    parsed = JSON.parse(content.slice(awal, akhir + 1));
   } catch {
-    throw new Error('Respons AI tidak valid');
+    return fallback;
   }
 
   const reason =
@@ -37,6 +48,6 @@ export function parseAiPriority(data: any): SuggestedPriority {
 
   return {
     priority: normalizePriority(parsed?.priority),
-    reason: reason || 'Tidak ada alasan',
+    reason: reason || fallback.reason,
   };
 }

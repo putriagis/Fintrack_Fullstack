@@ -217,7 +217,7 @@ function App() {
               >
                 {transaksiTampil.length === 0 ? (
                   <tr>
-                    <td colSpan="7" className="text-center text-muted py-4">
+                    <td colSpan="8" className="text-center text-muted py-4">
                       Belum ada data transaksi
                     </td>
                   </tr>
@@ -231,6 +231,7 @@ function App() {
                       jenis={t.jenis}
                       kategori={t.kategori}
                       nominal={t.nominal}
+                      prioritas={t.prioritas}
                       onDetail={() => bukaDetail(t.id)}
                       onUbah={() => bukaUbah(t.id)}
                       onHapus={() => hapusTransaksi(t.id)}

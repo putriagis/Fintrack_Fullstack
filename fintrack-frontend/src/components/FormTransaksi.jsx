@@ -26,7 +26,7 @@ function FormTransaksi({ transaksiAwal, onSimpan, onSarankan, onPindah }) {
   );
   const [catatan, setCatatan] = useState(modeUbah ? transaksiAwal.catatan : "");
   const [prioritas, setPrioritas] = useState(
-    modeUbah ? transaksiAwal.prioritas : "medium",
+    modeUbah ? (transaksiAwal.prioritas ?? "medium") : "",
   );
   const [alasanAi, setAlasanAi] = useState("");
   const [sedangMenyaran, setSedangMenyaran] = useState(false);
@@ -41,7 +41,7 @@ function FormTransaksi({ transaksiAwal, onSimpan, onSarankan, onPindah }) {
     setJenis("");
     setKategori("");
     setCatatan("");
-    setPrioritas("medium");
+    setPrioritas("");
     setAlasanAi("");
     setKolomKosong([]);
   };
@@ -53,6 +53,7 @@ function FormTransaksi({ transaksiAwal, onSimpan, onSarankan, onPindah }) {
     }
     setSedangMenyaran(true);
     setPesanError(null);
+    setAlasanAi("");
     try {
       const hasil = await onSarankan({
         title: keterangan.trim(),
@@ -89,7 +90,7 @@ function FormTransaksi({ transaksiAwal, onSimpan, onSarankan, onPindah }) {
       kategori,
       nominal: Number(nominal),
       catatan: catatan.trim(),
-      prioritas,
+      prioritas: prioritas || "medium",
     };
 
     try {
@@ -267,6 +268,7 @@ function FormTransaksi({ transaksiAwal, onSimpan, onSarankan, onPindah }) {
                       value={prioritas}
                       onChange={(e) => setPrioritas(e.target.value)}
                     >
+                      {!modeUbah && <option value="">-- Pilih Prioritas --</option>}
                       <option value="low">Low</option>
                       <option value="medium">Medium</option>
                       <option value="high">High</option>
