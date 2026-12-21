@@ -7,8 +7,9 @@ import DetailTransaksi from "./components/DetailTransaksi";
 import FormTransaksi from "./components/FormTransaksi";
 import FormAuth from "./components/FormAuth";
 import Footer from "./components/Footer";
+import { API_URL } from "./lib/api.js";
 
-const URL_API = "http://localhost:3000/transaksi";
+const URL_API = `${API_URL}/transaksi`;
 
 async function bacaPesanError(response) {
   const data = await response.json();
@@ -121,7 +122,7 @@ function App() {
   };
 
   const sarankanPrioritas = async (data) => {
-    const response = await fetchApi("http://localhost:3000/ai/suggest-priority", {
+    const response = await fetchApi(`${API_URL}/ai/suggest-priority`, {
       method: "POST",
       body: JSON.stringify(data),
     });

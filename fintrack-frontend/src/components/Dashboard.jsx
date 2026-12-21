@@ -3,11 +3,36 @@ import KartuRingkasan from "./KartuRingkasan";
 import KursMataUang from "./KursMataUang";
 import { formatRupiah, formatTanggal } from "../utils/format";
 
+const daftarBulan = [
+  { nilai: "01", nama: "Januari" },
+  { nilai: "02", nama: "Februari" },
+  { nilai: "03", nama: "Maret" },
+  { nilai: "04", nama: "April" },
+  { nilai: "05", nama: "Mei" },
+  { nilai: "06", nama: "Juni" },
+  { nilai: "07", nama: "Juli" },
+  { nilai: "08", nama: "Agustus" },
+  { nilai: "09", nama: "September" },
+  { nilai: "10", nama: "Oktober" },
+  { nilai: "11", nama: "November" },
+  { nilai: "12", nama: "Desember" },
+];
+const daftarTahun = ["2025", "2026", "2027"];
+
 function Dashboard({ daftarTransaksi, onPindah }) {
   const [saldoTampil, setSaldoTampil] = useState(true);
+  const [bulan, setBulan] = useState("semua");
+  const [tahun, setTahun] = useState("semua");
 
-  const pemasukan = daftarTransaksi.filter((t) => t.jenis === "pemasukan");
-  const pengeluaran = daftarTransaksi.filter((t) => t.jenis === "pengeluaran");
+  const transaksiDipilih = daftarTransaksi.filter((t) => {
+    const [thn, bln] = t.tanggal.split("-");
+    const cocokTahun = tahun === "semua" || thn === tahun;
+    const cocokBulan = bulan === "semua" || bln === bulan;
+    return cocokTahun && cocokBulan;
+  });
+
+  const pemasukan = transaksiDipilih.filter((t) => t.jenis === "pemasukan");
+  const pengeluaran = transaksiDipilih.filter((t) => t.jenis === "pengeluaran");
 
   const totalPemasukan = pemasukan.reduce((total, t) => total + t.nominal, 0);
   const totalPengeluaran = pengeluaran.reduce(
@@ -29,7 +54,7 @@ function Dashboard({ daftarTransaksi, onPindah }) {
   });
   const daftarKategori = Object.keys(perKategori);
 
-  const transaksiTerbaru = daftarTransaksi.slice(0, 3);
+  const transaksiTerbaru = transaksiDipilih.slice(0, 3);
 
   return (
     <>
@@ -41,6 +66,30 @@ function Dashboard({ daftarTransaksi, onPindah }) {
           </p>
         </div>
         <div className="d-flex gap-2">
+          <select
+            className="form-select"
+            value={bulan}
+            onChange={(e) => setBulan(e.target.value)}
+          >
+            <option value="semua">Semua bulan</option>
+            {daftarBulan.map((b) => (
+              <option key={b.nilai} value={b.nilai}>
+                {b.nama}
+              </option>
+            ))}
+          </select>
+          <select
+            className="form-select"
+            value={tahun}
+            onChange={(e) => setTahun(e.target.value)}
+          >
+            <option value="semua">Semua tahun</option>
+            {daftarTahun.map((th) => (
+              <option key={th} value={th}>
+                {th}
+              </option>
+            ))}
+          </select>
           <button
             type="button"
             className="btn btn-light border text-nowrap"
@@ -79,7 +128,7 @@ function Dashboard({ daftarTransaksi, onPindah }) {
         />
         <KartuRingkasan
           judul="Jumlah Transaksi"
-          nilai={daftarTransaksi.length}
+          nilai={transaksiDipilih.length}
           keterangan="semua transaksi"
         />
       </div>

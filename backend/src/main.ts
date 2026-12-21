@@ -7,8 +7,10 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   app.use(helmet());
+
+  const corsOrigin = process.env.CORS_ORIGIN?.split(',').map((o) => o.trim());
   app.enableCors({
-    origin: ['http://localhost:5173', 'http://localhost:4173'],
+    origin: corsOrigin ?? ['http://localhost:5173', 'http://localhost:4173'],
   });
 
   app.useGlobalPipes(
@@ -19,6 +21,7 @@ async function bootstrap() {
     }),
   );
 
-  await app.listen(process.env.PORT ?? 3000);
+  const port = process.env.PORT ?? 3000;
+  await app.listen(port);
 }
 await bootstrap();

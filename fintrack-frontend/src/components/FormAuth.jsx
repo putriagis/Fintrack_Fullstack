@@ -1,6 +1,7 @@
 import { useState } from "react";
+import { API_URL } from "../lib/api.js";
 
-const URL_AUTH = "http://localhost:3000/auth";
+const URL_AUTH = `${API_URL}/auth`;
 
 function FormAuth({ onBerhasilLogin }) {
   const [mode, setMode] = useState("login");
