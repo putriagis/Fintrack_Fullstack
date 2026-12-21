@@ -65,9 +65,9 @@ function Dashboard({ daftarTransaksi, onPindah }) {
             Ringkasan seluruh transaksi keuanganmu
           </p>
         </div>
-        <div className="d-flex gap-2">
+        <div className="d-flex flex-wrap gap-2">
           <select
-            className="form-select"
+            className="form-select w-auto"
             value={bulan}
             onChange={(e) => setBulan(e.target.value)}
           >
@@ -79,7 +79,7 @@ function Dashboard({ daftarTransaksi, onPindah }) {
             ))}
           </select>
           <select
-            className="form-select"
+            className="form-select w-auto"
             value={tahun}
             onChange={(e) => setTahun(e.target.value)}
           >
